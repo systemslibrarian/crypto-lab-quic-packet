@@ -1,0 +1,46 @@
+{
+  "checkedUtc": "2026-12-21T00:51:54.893368+00:00",
+  "scope": "Bibliographic DOI, edition and editor verification for the existing normative RFC packet/encoding references. Existing research citations and interpretation are unchanged. No new scientific reading credit, full Accuracy acceptance or cryptanalysis; full rollout states remain unchanged.",
+  "catalog": "https://docs.google.com/spreadsheets/d/1vHIyL88IBZHCdwqUG6-ilhVkJpnoqcpyl6CZCqxT-kM/edit",
+  "catalogSearches": [
+    "All Papers N1:N62480 searched in bounded chunks for 10.17487/RFC900.",
+    "All Papers B1:B62480 searched in bounded chunks for Using TLS to Secure QUIC.",
+    "All Papers B30001:B62480 searched for UDP-Based Multiplexed. Catalog identities remain unresolved."
+  ],
+  "records": [
+    {
+      "catalogId": null,
+      "catalogIdentityStatus": "unresolved; no absence or ownership claim",
+      "doi": "10.17487/RFC9001",
+      "crossrefDoi": "10.17487/rfc9001",
+      "title": "Using TLS to Secure QUIC",
+      "authors": [],
+      "editors": [
+        "M. Thomson",
+        "S. Turner"
+      ],
+      "year": 2021,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc9001",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9001"
+    },
+    {
+      "catalogId": null,
+      "catalogIdentityStatus": "unresolved; no absence or ownership claim",
+      "doi": "10.17487/RFC9000",
+      "crossrefDoi": "10.17487/rfc9000",
+      "title": "QUIC: A UDP-Based Multiplexed and Secure Transport",
+      "authors": [],
+      "editors": [
+        "J. Iyengar",
+        "M. Thomson"
+      ],
+      "year": 2021,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc9000",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9000"
+    }
+  ]
+}

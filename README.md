@@ -94,6 +94,21 @@ npm run test:a11y  # the WCAG 2.1 AA gate, against the production build
 npm run mutate     # list the recorded mutations; `run` judges them
 ```
 
+## Further reading
+
+The reading section is visible outside `<main>`, after the scope notes and before
+the footer. DOI metadata and editor roles were checked against Crossref and the
+RFC Editor on **21 December 2026 UTC**. These are the normative packet/encoding
+references already used by the implementation:
+
+- **Packet-protection examples:** M. Thomson and S. Turner (eds.). *Using TLS to Secure QUIC*. RFC 9001, RFC Editor, 2021. [doi:10.17487/RFC9001](https://doi.org/10.17487/RFC9001). Appendix A supplies the lab's worked packet fixtures.
+- **Transport formats and encodings:** J. Iyengar and M. Thomson (eds.). *QUIC: A UDP-Based Multiplexed and Secure Transport*. RFC 9000, RFC Editor, 2021. [doi:10.17487/RFC9000](https://doi.org/10.17487/RFC9000). Defines the packet layouts and integer encodings.
+
+The two Master Catalog identities remain unresolved; no absence or ownership claim
+is inferred. This bibliographic update grants no new scientific reading credit or
+full Accuracy acceptance. The [verification record](docs/doi-verification.json)
+preserves the metadata and search scope.
+
 ## Related Demos
 
 - [crypto-lab-tls-handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) — the TLS 1.3 handshake this lab deliberately does not run, and the key schedule the Handshake keys come from.
