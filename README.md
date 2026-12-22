@@ -104,6 +104,13 @@ references already used by the implementation:
 - **Packet-protection examples:** M. Thomson and S. Turner (eds.). *Using TLS to Secure QUIC*. RFC 9001, RFC Editor, 2021. [doi:10.17487/RFC9001](https://doi.org/10.17487/RFC9001). Appendix A supplies the lab's worked packet fixtures.
 - **Transport formats and encodings:** J. Iyengar and M. Thomson (eds.). *QUIC: A UDP-Based Multiplexed and Secure Transport*. RFC 9000, RFC Editor, 2021. [doi:10.17487/RFC9000](https://doi.org/10.17487/RFC9000). Defines the packet layouts and integer encodings.
 
+- **HKDF key derivation.** H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). Defines HKDF-Extract and HKDF-Expand, the primitives used in the Initial key schedule. RFC 9001 separately specifies QUIC’s salt, labels and profile.
+- **GCM authenticated encryption.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The defining GCM construction for AES-GCM packet protection. RFC 9001 separately specifies the packet nonce, associated data and QUIC usage rules.
+- **AES block-cipher component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). Defines AES, used by the AES-128-GCM and AES header-protection examples. The surrounding packet encoding and sampling rules remain specified by RFC 9001.
+- **ChaCha20 and Poly1305 components.** Y. Nir, A. Langley. ChaCha20 and Poly1305 for IETF Protocols. RFC 8439, RFC Editor, 2018. [doi:10.17487/RFC8439](https://doi.org/10.17487/RFC8439). Defines the ChaCha20 and Poly1305 primitives used in the RFC 9001 Appendix A.5 example. QUIC’s header-mask sampling and packet-protection profile are separately defined by RFC 9001.
+
+Additional catalog selections checked on **22 December 2026 UTC**. Earlier scientific and policy review dates remain unchanged.
+
 The two Master Catalog identities remain unresolved; no absence or ownership claim
 is inferred. This bibliographic update grants no new scientific reading credit or
 full Accuracy acceptance. The [verification record](docs/doi-verification.json)
