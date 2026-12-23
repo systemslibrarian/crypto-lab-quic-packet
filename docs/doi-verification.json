@@ -271,7 +271,7 @@
         "doi": "10.1007/s00145-021-09389-w",
         "catalogId": "EP2019-0433",
         "identityStatus": "Title and first author match the Master Catalog row and OpenAlex on 2026-12-23; abstract read on OpenAlex.",
-        "selectionReason": "Availability attacks on early key-exchange packets, the tampering RFC 9001 section 7 allows for, quoted in Exhibit 4."
+        "selectionReason": "Availability attacks on early key-exchange packets, the kind of tampering that RFC 9001 section 7, quoted in Exhibit 4, says Initial packets are subject to."
       }
     ]
   },

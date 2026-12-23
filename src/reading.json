@@ -40,7 +40,7 @@
     "doi": "10.1007/s00145-021-09389-w",
     "catalogId": "EP2019-0433",
     "checkedUtc": "2026-12-23",
-    "note": "Compares TLS 1.3 over TCP Fast Open with Google’s QUIC and QUIC[TLS], a QUIC design that uses the TLS 1.3 key exchange, in models that add key-exchange packet integrity and header integrity, and finds availability attacks that alter early key-exchange packets without either party detecting it: the on-path tampering that RFC 9001 section 7, quoted in Exhibit 4, leaves Initial packets open to."
+    "note": "Compares TLS 1.3 over TCP Fast Open with Google’s QUIC and QUIC[TLS], a QUIC design that uses the TLS 1.3 key exchange, in models that add key-exchange packet integrity and header integrity, and finds availability attacks that alter early key-exchange packets without either party detecting it: the kind of tampering that RFC 9001 section 7, quoted in Exhibit 4, says Initial packets are subject to."
   },
   {
     "label": "HKDF key derivation",
