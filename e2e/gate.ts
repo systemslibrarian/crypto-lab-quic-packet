@@ -706,8 +706,9 @@ export async function scan(page: Page, label: string): Promise<void> {
   // The landmark four are still wanted because they are best-practice rather
   // than WCAG-tagged, so `withTags` alone does not reach them — and this page
   // has the shape they catch: a sticky `<header role="banner">` above a
-  // `<div id="app">` holding an `<aside class="cl-hero-why">`, two `<nav>`s
-  // (the shared actions and the tablist wrapper), one `<main>` and a footer.
+  // `<div id="app">` holding an `<aside class="cl-hero-why">`, three `<nav>`s
+  // (the shared actions, the exhibit strip's wrapper and Related demos), one
+  // `<main>` and a footer.
   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const landmarks = await new AxeBuilder({ page })
     .withRules([
@@ -834,7 +835,7 @@ async function openDisclosures(
  *  - HOVER IS A STATE, AND IT PERSISTS AFTER A CLICK. `:hover` stays on the
  *    element under the pointer after `page.click()` resolves, so it is the
  *    state a reader occupies the instant after pressing a button — and
- *    `.tab-btn:hover`, `.btn:hover` and `.btn-primary:hover` all repaint their
+ *    `.exhibit-strip-item:hover`, `.btn:hover` and `.btn-primary:hover` all repaint their
  *    fill or border. Each is scanned explicitly.
  *
  *  - NO FIXED TIMEOUTS. Every wait is on a real DOM completion signal: a

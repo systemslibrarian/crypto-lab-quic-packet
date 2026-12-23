@@ -78,7 +78,11 @@ function wireTabs(): void {
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {
       const name = tab.dataset.panel;
-      if (name) activate(name);
+      if (!name) return;
+      activate(name);
+      // The exhibit strip: a click brings the panel's top to just under the
+      // sticky top bar (`.panel`'s scroll-margin-top clears the bar).
+      document.getElementById(`panel-${name}`)?.scrollIntoView({ block: 'start' });
     });
     // Arrow-key navigation within a tablist, per the ARIA authoring practices.
     tab.addEventListener('keydown', (event) => {

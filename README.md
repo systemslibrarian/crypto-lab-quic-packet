@@ -94,6 +94,33 @@ npm run test:a11y  # the WCAG 2.1 AA gate, against the production build
 npm run mutate     # list the recorded mutations; `run` judges them
 ```
 
+## Build & Verify
+
+**226 unit tests** (Vitest) and **33 browser tests** (Playwright), all passing.
+
+**Every one of the 42 values RFC 9001 Appendix A prints is reproduced** — the five HkdfLabel encodings, the nine A.1 key values, and all four worked packets built forwards and opened backwards. [`tests/appendix-a-coverage.test.ts`](tests/appendix-a-coverage.test.ts) counts them from two directions that have to agree: forward, every value the fixtures parse and some suite computes against; backward, every multi-line hex block in the appendix text, so a value this lab quietly ignored would show up as a gap rather than as nothing.
+
+**Primitive known-answer vectors, all read out of the specification texts rather than transcribed:**
+
+| Primitive | Vectors | Source |
+|---|---|---|
+| HKDF | Test Cases 1 and 3 (the SHA-256 ones) | RFC 5869 Appendix A |
+| HKDF-Expand-Label | the five encodings Appendix A.1 prints | RFC 9001 |
+| ChaCha20 block function | section 2.3.2 | RFC 8439 |
+| ChaCha20 cipher | section 2.4.2, plaintext, keystream and ciphertext | RFC 8439 |
+| Poly1305 | section 2.5.2, plus all 11 Appendix A.3 reduction-edge vectors | RFC 8439 |
+| ChaCha20-Poly1305 AEAD | section 2.8.2 and the Appendix A.5 decryption vector | RFC 8439 |
+| AES-128-GCM | 45 cases, every one with a non-empty AAD and a plaintext longer than one block | NIST CAVP `gcmEncryptExtIV128.rsp` |
+| QUIC variable-length integers | all five of Appendix A.1's worked decodings | RFC 9000 |
+
+The NIST excerpt under [`tests/nist/`](tests/nist/) carries the SHA-256 of the complete 2.9 MB CAVP file it was cut from, and the groups it keeps are asserted to be the ones with a 96-bit IV, a 128-bit tag, a non-empty AAD and a plaintext over one block — so a future re-cut cannot quietly narrow it.
+
+**The accessibility gate** is `@axe-core/playwright` against the production build, WCAG 2.1 A/AA, at desktop and 380px width, over roughly 35 driven states: every refusal, every retired verdict, all six stepper states, all seven breaks, every disclosure opened through its own `<summary>`, plus hover and focus states. Zero violations, zero unexplained `incomplete` results, and an empty non-text-contrast baseline. It also carries four oracles axe has no rule for — arithmetic composite-aware contrast, non-text contrast against the surround, reflow, and keyboard reachability of scroll regions. Its own first full drive found four defects in this page: the `[hidden]` cascade trap on `.panel`, a missing `box-sizing: border-box` that made the template's own hero snippet overflow by 36px, an input whose `size="42"` pushed the document to a 434px scroll width at 380px, and a selector that retired a verdict on a re-selection of the same option.
+
+**The mutation ledger.** [`e2e/verdict-mutations.json`](e2e/verdict-mutations.json) records **15 mutations** as concrete patches — a file, an anchor that must occur exactly once, a replacement — covering **62 owning assertions**. `node scripts/mutate.mjs run` applies each in an isolated `git archive HEAD` tree, builds, runs both suites whole, and classifies the result: a patch that does not compile is DOES NOT BUILD and never a kill, a red run matching a build error or a server that never started is NOT A KILL, and a kill requires the owning test to have passed unmutated in the same run and the built bundle's hash to have moved and returned. **15 of 15 are killed.** Six of those fifteen exist, or were re-aimed, *because* the loop reported them surviving — including one that had no browser-visible effect at all until exhibit 5 gained a broken-tag state, and one that found the page printing a hardcoded `0f` where it should have printed the mask width it computed.
+
+Two registry pins are outstanding and belong to a catalog session rather than to this repository: this lab's Playwright port (4248) in `tools/playwright-ports.json`, and its row in `tools/dispatch-census.json`. Until then `port-sync check` and `dispatch-sync check` report it as unpinned, which is the correct answer.
+
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -126,33 +153,6 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` aft
 - [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/)
 
 <!-- END GENERATED RELATED DEMOS -->
-
-## Build & Verify
-
-**226 unit tests** (Vitest) and **33 browser tests** (Playwright), all passing.
-
-**Every one of the 42 values RFC 9001 Appendix A prints is reproduced** — the five HkdfLabel encodings, the nine A.1 key values, and all four worked packets built forwards and opened backwards. [`tests/appendix-a-coverage.test.ts`](tests/appendix-a-coverage.test.ts) counts them from two directions that have to agree: forward, every value the fixtures parse and some suite computes against; backward, every multi-line hex block in the appendix text, so a value this lab quietly ignored would show up as a gap rather than as nothing.
-
-**Primitive known-answer vectors, all read out of the specification texts rather than transcribed:**
-
-| Primitive | Vectors | Source |
-|---|---|---|
-| HKDF | Test Cases 1 and 3 (the SHA-256 ones) | RFC 5869 Appendix A |
-| HKDF-Expand-Label | the five encodings Appendix A.1 prints | RFC 9001 |
-| ChaCha20 block function | section 2.3.2 | RFC 8439 |
-| ChaCha20 cipher | section 2.4.2, plaintext, keystream and ciphertext | RFC 8439 |
-| Poly1305 | section 2.5.2, plus all 11 Appendix A.3 reduction-edge vectors | RFC 8439 |
-| ChaCha20-Poly1305 AEAD | section 2.8.2 and the Appendix A.5 decryption vector | RFC 8439 |
-| AES-128-GCM | 45 cases, every one with a non-empty AAD and a plaintext longer than one block | NIST CAVP `gcmEncryptExtIV128.rsp` |
-| QUIC variable-length integers | all five of Appendix A.1's worked decodings | RFC 9000 |
-
-The NIST excerpt under [`tests/nist/`](tests/nist/) carries the SHA-256 of the complete 2.9 MB CAVP file it was cut from, and the groups it keeps are asserted to be the ones with a 96-bit IV, a 128-bit tag, a non-empty AAD and a plaintext over one block — so a future re-cut cannot quietly narrow it.
-
-**The accessibility gate** is `@axe-core/playwright` against the production build, WCAG 2.1 A/AA, at desktop and 380px width, over roughly 35 driven states: every refusal, every retired verdict, all six stepper states, all seven breaks, every disclosure opened through its own `<summary>`, plus hover and focus states. Zero violations, zero unexplained `incomplete` results, and an empty non-text-contrast baseline. It also carries four oracles axe has no rule for — arithmetic composite-aware contrast, non-text contrast against the surround, reflow, and keyboard reachability of scroll regions. Its own first full drive found four defects in this page: the `[hidden]` cascade trap on `.panel`, a missing `box-sizing: border-box` that made the template's own hero snippet overflow by 36px, an input whose `size="42"` pushed the document to a 434px scroll width at 380px, and a selector that retired a verdict on a re-selection of the same option.
-
-**The mutation ledger.** [`e2e/verdict-mutations.json`](e2e/verdict-mutations.json) records **15 mutations** as concrete patches — a file, an anchor that must occur exactly once, a replacement — covering **62 owning assertions**. `node scripts/mutate.mjs run` applies each in an isolated `git archive HEAD` tree, builds, runs both suites whole, and classifies the result: a patch that does not compile is DOES NOT BUILD and never a kill, a red run matching a build error or a server that never started is NOT A KILL, and a kill requires the owning test to have passed unmutated in the same run and the built bundle's hash to have moved and returned. **15 of 15 are killed.** Six of those fifteen exist, or were re-aimed, *because* the loop reported them surviving — including one that had no browser-visible effect at all until exhibit 5 gained a broken-tag state, and one that found the page printing a hardcoded `0f` where it should have printed the mask width it computed.
-
-Two registry pins are outstanding and belong to a catalog session rather than to this repository: this lab's Playwright port (4248) in `tools/playwright-ports.json`, and its row in `tools/dispatch-census.json`. Until then `port-sync check` and `dispatch-sync check` report it as unpinned, which is the correct answer.
 
 ---
 
