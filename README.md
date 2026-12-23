@@ -96,35 +96,36 @@ npm run mutate     # list the recorded mutations; `run` judges them
 
 ## Further reading
 
-The reading section is visible outside `<main>`, after the scope notes and before
-the footer. DOI metadata and editor roles were checked against Crossref and the
-RFC Editor on **21 December 2026 UTC**. These are the normative packet/encoding
-references already used by the implementation:
+<!-- BEGIN GENERATED FURTHER READING -->
 
-- **Packet-protection examples:** M. Thomson and S. Turner (eds.). *Using TLS to Secure QUIC*. RFC 9001, RFC Editor, 2021. [doi:10.17487/RFC9001](https://doi.org/10.17487/RFC9001). Appendix A supplies the lab's worked packet fixtures.
-- **Transport formats and encodings:** J. Iyengar and M. Thomson (eds.). *QUIC: A UDP-Based Multiplexed and Secure Transport*. RFC 9000, RFC Editor, 2021. [doi:10.17487/RFC9000](https://doi.org/10.17487/RFC9000). Defines the packet layouts and integer encodings.
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
 
+- **Packet-protection examples.** M. Thomson and S. Turner (eds.). Using TLS to Secure QUIC. RFC 9001, RFC Editor, 2021. [doi:10.17487/RFC9001](https://doi.org/10.17487/RFC9001). Appendix A supplies the worked packet fixtures reproduced by the lab.
+- **Transport formats and encodings.** J. Iyengar and M. Thomson (eds.). QUIC: A UDP-Based Multiplexed and Secure Transport. RFC 9000, RFC Editor, 2021. [doi:10.17487/RFC9000](https://doi.org/10.17487/RFC9000). Defines the packet layouts and integer encodings used in the wire views.
+- **Security analysis of QUIC packet and header protection.** A. Delignat-Lavaud, C. Fournet, B. Parno, J. Protzenko, T. Ramananandro, J. Bosamiya, J. Lallemand, I. Rakotonirina, Y. Zhou. A Security Model and Fully Verified Implementation for the IETF QUIC Record Layer. IEEE Symposium on Security and Privacy (S&P), pp. 1162–1178, 2021. [doi:10.1109/SP40001.2021.00039](https://doi.org/10.1109/SP40001.2021.00039). Models QUIC’s packet and header encryption as authenticated encryption with semi-implicit nonces, built from a standard AEAD and a PRF-secure cipher, and proves it secure in F*; the proof finds limits on how well the packet number stays hidden, from malleable short headers and from the sender’s choice of how many packet-number bits to send. It studies IETF draft 30, whose packet and header protection Exhibits 2 and 3 rebuild from the published RFC.
+- **Censor that decrypts QUIC Initial packets.** A. Zohaib, Q. Zao, J. Sippe, A. Alaraj, A. Houmansadr, Z. Durumeric, E. Wustrow. Exposing and Circumventing SNI-based QUIC Censorship of the Great Firewall of China. 34th USENIX Security Symposium, pp. 783–802, 2025. [USENIX Security 2025 paper page](https://www.usenix.org/conference/usenixsecurity25/presentation/zohaib). Measures the Great Firewall of China decrypting QUIC Initial packets at scale since April 2024 and blocking QUIC connections to listed domains, with a blocklist of its own; it also finds that the cost of decryption weakens the censor under moderate load. The observer of Exhibit 4, run by a national censor.
+- **Tampering with early handshake packets.** S. Chen, S. Jero, M. Jagielski, A. Boldyreva, C. Nita-Rotaru. Secure Communication Channel Establishment: TLS 1.3 (over TCP Fast Open) versus QUIC. Journal of Cryptology 34, article 26, 2021. [doi:10.1007/s00145-021-09389-w](https://doi.org/10.1007/s00145-021-09389-w). Compares TLS 1.3 over TCP Fast Open with Google’s QUIC and QUIC[TLS], a QUIC design that uses the TLS 1.3 key exchange, in models that add key-exchange packet integrity and header integrity, and finds availability attacks that alter early key-exchange packets without either party detecting it: the on-path tampering that RFC 9001 section 7, quoted in Exhibit 4, leaves Initial packets open to.
 - **HKDF key derivation.** H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. [doi:10.17487/RFC5869](https://doi.org/10.17487/RFC5869). Defines HKDF-Extract and HKDF-Expand, the primitives used in the Initial key schedule. RFC 9001 separately specifies QUIC’s salt, labels and profile.
 - **GCM authenticated encryption.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The defining GCM construction for AES-GCM packet protection. RFC 9001 separately specifies the packet nonce, associated data and QUIC usage rules.
 - **AES block-cipher component.** National Institute of Standards and Technology (US). Advanced Encryption Standard (AES). FIPS 197, updated edition, NIST, 2023. [doi:10.6028/NIST.FIPS.197-upd1](https://doi.org/10.6028/NIST.FIPS.197-upd1). Defines AES, used by the AES-128-GCM and AES header-protection examples. The surrounding packet encoding and sampling rules remain specified by RFC 9001.
 - **ChaCha20 and Poly1305 components.** Y. Nir, A. Langley. ChaCha20 and Poly1305 for IETF Protocols. RFC 8439, RFC Editor, 2018. [doi:10.17487/RFC8439](https://doi.org/10.17487/RFC8439). Defines the ChaCha20 and Poly1305 primitives used in the RFC 9001 Appendix A.5 example. QUIC’s header-mask sampling and packet-protection profile are separately defined by RFC 9001.
 
-Additional catalog selections checked on **22 December 2026 UTC**. Earlier scientific and policy review dates remain unchanged.
+<!-- END GENERATED FURTHER READING -->
 
-The two Master Catalog identities remain unresolved; no absence or ownership claim
-is inferred. This bibliographic update grants no new scientific reading credit or
-full Accuracy acceptance. The [verification record](docs/doi-verification.json)
-preserves the metadata and search scope.
+The page and this list share `src/reading.json`. Run `npm run reading:write` after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) keeps the bibliographic metadata: the two QUIC RFCs were checked against Crossref and the RFC Editor on 21 December 2026 UTC, the primitive standards on 22 December 2026 UTC, and the three research papers against OpenAlex on 23 December 2026 UTC. The two QUIC RFCs have no Master Catalog identity yet; no absence or ownership claim is inferred.
 
-## Related Demos
+## Related demos
 
-- [crypto-lab-tls-handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/) — the TLS 1.3 handshake this lab deliberately does not run, and the key schedule the Handshake keys come from.
-- [crypto-lab-blind-hello](https://systemslibrarian.github.io/crypto-lab-blind-hello/) — Encrypted Client Hello: the mechanism that closes the hole exhibit 4 walks through.
-- [crypto-lab-kdf-chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/) — HKDF itself, Extract and Expand, at more length than exhibit 1 can give it.
-- [crypto-lab-aes-modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/) — AES-GCM and the other modes, including why one AES block is reachable from CTR.
-- [crypto-lab-nonce-guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/) — what happens when an AEAD nonce repeats, which is what QUIC's IV-XOR-packet-number construction exists to prevent.
-- [crypto-lab-chacha20-stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/) — the ChaCha20 keystream that becomes the A.5 header-protection mask.
-- [crypto-lab-poly1305-mac](https://systemslibrarian.github.io/crypto-lab-poly1305-mac/) — the one-time authenticator behind the A.5 tag.
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [TLS Handshake](https://systemslibrarian.github.io/crypto-lab-tls-handshake/)
+- [Blind Hello](https://systemslibrarian.github.io/crypto-lab-blind-hello/)
+- [KDF Chain](https://systemslibrarian.github.io/crypto-lab-kdf-chain/)
+- [AES Modes](https://systemslibrarian.github.io/crypto-lab-aes-modes/)
+- [Nonce Guard](https://systemslibrarian.github.io/crypto-lab-nonce-guard/)
+- [ChaCha20 Stream](https://systemslibrarian.github.io/crypto-lab-chacha20-stream/)
+
+<!-- END GENERATED RELATED DEMOS -->
 
 ## Build & Verify
 
